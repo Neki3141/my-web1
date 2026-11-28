@@ -1,0 +1,25 @@
+.skills { margin: 0; display: grid; gap: 1.25rem; }
+.skills > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--grid);
+}
+.skills dt { font-family: var(--display); font-weight: 700; font-size: 1.125rem; }
+.skills dd { margin: 0; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .skills > div { grid-template-columns: 1fr; gap: 0.5rem; }
+}

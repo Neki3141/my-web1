@@ -1,0 +1,60 @@
+.about {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  min-height: min(calc(100vh - 4rem), 48rem);
+}
+.about-role { color: var(--muted); font-size: 1.125rem; margin-bottom: 0.5rem; }
+.about h1 {
+  font-size: clamp(3.25rem, 11vw, 8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  max-width: 10ch;
+}
+.about blockquote {
+  margin: 2rem 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.5;
+}
+.about mark {
+  background: linear-gradient(transparent 55%, var(--highlight) 55%);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Photo taped to the page: the one animated moment */
+.photo {
+  position: relative;
+  margin: 0;
+  padding: 0.75rem 0.75rem 2.5rem;
+  background: var(--white);
+  border: 1px solid var(--grid);
+  width: min(20rem, 70vw);
+  transform: rotate(3deg);
+  animation: drop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.2s both;
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.75rem;
+  background: rgb(255 224 102 / 0.75);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.photo img { width: 100%; height: auto; aspect-ratio: 32 / 38; object-fit: cover; }
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-2rem) rotate(12deg); }
+  to { opacity: 1; transform: rotate(3deg); }
+}
+
+@media (max-width: 720px) {
+  .about { grid-template-columns: 1fr; min-height: auto; gap: 2.5rem; }
+  .photo { justify-self: center; }
+}

@@ -1,0 +1,19 @@
+.footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem) 2rem;
+}
+.footer > * { max-width: 68rem; margin-inline: auto; }
+.footer h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; margin-bottom: 2rem; }
+.footer :focus-visible { outline-color: var(--highlight); }
+.contact {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+.contact li { display: flex; flex-direction: column; color: var(--footer-muted); font-size: 0.9375rem; }
+.contact a, .contact span { color: var(--footer-text); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--highlight); }
+.copy { margin-top: 3rem; color: var(--footer-muted); font-size: 0.875rem; }

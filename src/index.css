@@ -1,0 +1,73 @@
+:root {
+  --paper: #f3f5f7;
+  --grid: #dfe6ee;
+  --ink: #1b2a41;
+  --muted: #56667c;
+  --pencil: #2f5bea;
+  --highlight: #ffe066;
+  --white: #ffffff;
+  --footer-bg: #1b2a41;
+  --footer-text: #f3f5f7;
+  --footer-muted: #a9b6c8;
+
+  --display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  color-scheme: light;
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--body);
+}
+
+/* Dark theme: ThemeToggle sets <html data-theme="dark">, and only the colour
+   variables change. Every component already uses these variables, so the whole
+   page switches with no other CSS. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #152030;
+  --grid: #1f2d42;
+  --ink: #e4eaf2;
+  --muted: #9aaabd;
+  --pencil: #86a4ff;
+  --highlight: #7a6410;
+  --white: #1c2a3e;
+  --footer-bg: #0e1724;
+  --footer-text: #e4eaf2;
+  --footer-muted: #9aaabd;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+
+a { color: var(--pencil); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* Shared layout for every section inside <main> */
+main > section {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5.5rem) clamp(1rem, 5vw, 3rem);
+}
+main > section h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}

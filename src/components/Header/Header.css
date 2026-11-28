@@ -1,0 +1,50 @@
+.header {
+  /* Floating: sticks 0.75rem below the top of the screen, inset from the sides */
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  max-width: 68rem;
+  margin: 0.75rem clamp(1rem, 4vw, 3rem) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+@media (min-width: 76rem) {
+  .header { margin-inline: auto; }
+}
+.header-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.header nav a { color: var(--ink); text-decoration: none; }
+.header nav a:hover { color: var(--pencil); text-decoration: underline; }
+
+.theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--pencil); border-color: var(--pencil); }
+
+/* Phones: name + toggle on row 1, links on row 2, so the floating bar stays short */
+@media (max-width: 600px) {
+  .header { padding: 0.5rem 0.5rem 0.625rem 1rem; }
+  .header nav { order: 3; width: 100%; margin-left: 0; gap: 0.25rem 1rem; font-size: 0.9375rem; }
+}
