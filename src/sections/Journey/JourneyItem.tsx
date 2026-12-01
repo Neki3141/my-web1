@@ -1,4 +1,5 @@
 import type { Course } from './journey.data'
+import './JourneyItem.css'
 
 export default function JourneyItem({ course: c }: { course: Course }) {
   return (

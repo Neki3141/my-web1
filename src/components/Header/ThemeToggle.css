@@ -1,0 +1,12 @@
+.theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--pencil); border-color: var(--pencil); }

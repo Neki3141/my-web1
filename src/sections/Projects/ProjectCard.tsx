@@ -1,4 +1,5 @@
 import type { Project } from './projects.data'
+import './ProjectCard.css'
 
 export default function ProjectCard({ project: p }: { project: Project }) {
   return (

@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Kien Nguyen',
   role: 'Student developer',
-  photo: '/me.svg',
+  photo: '/185.png',
   quote: 'I learn by building things, breaking them, and building them better.',
 }
 
@@ -12,5 +12,5 @@ export const contact = {
   email: 'you@example.com',
   github: 'https://github.com/your-username',
   linkedin: 'https://www.linkedin.com/in/your-username',
-  location: 'Your city, Country',
+  location: 'Enschede, Netherlands',
 }

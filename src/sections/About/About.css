@@ -4,7 +4,29 @@
   align-items: center;
   gap: 3rem;
   min-height: min(calc(100vh - 4rem), 48rem);
+  position: relative;   /* the ::before will measure itself against THIS box */
+  isolation: isolate;   /* keeps the z-index: -1 below from slipping behind the whole page */
 }
+
+.about::before {
+  content: '';                       /* required, or ::before doesn't appear at all */
+  position: absolute;                /* takes it out of the grid layout */
+  inset: 10%;                        /* 10% gap on every side, so 80% wide and 80% tall */
+  background: var(--leaf-soft);
+  border-radius: 32px;
+  z-index: -1;                       /* puts it BEHIND the text and photo */
+}
+
+
+.about-bg{
+  background-color: var(--leaf-soft);
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  width: 100vw;
+  height: 80vh;
+}
+
 .about-role { color: var(--muted); font-size: 1.125rem; margin-bottom: 0.5rem; }
 .about h1 {
   font-size: clamp(3.25rem, 11vw, 8rem);
@@ -24,6 +46,22 @@
   color: inherit;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+.about-card {
+  background-color: var(--leaf);
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.about-card::before {
+  content: '';
+  /* position: absolute; */
+  inset: 0;
+  border-radius: 20px;
+  /* box-shadow: 0 0 0 1px var(--leaf-dark); */
+  background-color: aqua;
+  pointer-events: none;
 }
 
 /* Photo taped to the page: the one animated moment */

@@ -1,6 +1,6 @@
 :root {
   --paper: #f3f5f7;
-  --grid: #dfe6ee;
+  /* --grid: #dfe6ee; */
   --ink: #1b2a41;
   --muted: #56667c;
   --pencil: #2f5bea;
@@ -16,6 +16,11 @@
   color-scheme: light;
   color: var(--ink);
   font: 1.0625rem/1.6 var(--body);
+  
+  
+  /* inside :root { ... }  (light mode) */
+  --leaf: #2f9e5b;        /* strong green: accents, text */
+  --leaf-soft: #d8f3e0;   /* pale green: big backgrounds */
 }
 
 /* Dark theme: ThemeToggle sets <html data-theme="dark">, and only the colour
@@ -33,6 +38,11 @@
   --footer-bg: #0e1724;
   --footer-text: #e4eaf2;
   --footer-muted: #9aaabd;
+
+  /* inside :root[data-theme='dark'] { ... }  (dark mode) */
+  --leaf: #6fd39a;        /* lighter, so it shows on a dark page */
+  --leaf-soft: #1d3a2b;   /* dark green, so the background isn't glaring */
+
 }
 
 *, *::before, *::after { box-sizing: border-box; }

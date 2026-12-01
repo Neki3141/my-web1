@@ -30,19 +30,6 @@
 .header nav a { color: var(--ink); text-decoration: none; }
 .header nav a:hover { color: var(--pencil); text-decoration: underline; }
 
-.theme-toggle {
-  width: 2.25rem;
-  height: 2.25rem;
-  font-size: 1.125rem;
-  line-height: 1;
-  color: var(--ink);
-  background: var(--white);
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  cursor: pointer;
-}
-.theme-toggle:hover { color: var(--pencil); border-color: var(--pencil); }
-
 /* Phones: name + toggle on row 1, links on row 2, so the floating bar stays short */
 @media (max-width: 600px) {
   .header { padding: 0.5rem 0.5rem 0.625rem 1rem; }
