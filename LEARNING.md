@@ -78,3 +78,88 @@ Study CSS in this order (web.dev/learn/css, MDN for lookups, practise in DevTool
 This week: 1–3, plus the two games. Then redo the About section with what I learned.
 
 Open question to answer: what does `.journey-item::before` draw on the page?
+
+---
+
+## Lesson 2: 2026-12-07 → 2026-12-08: First React hooks, background slideshow
+
+### What I learned
+
+**CSS**
+- `inset` takes 1–4 values like `padding`: `inset: 10% 0` = top/bottom 10%, left/right 0.
+  Only the second value changes the width. Negative values make the box stick out (watch for scrollbars).
+- `display: flex` / `grid` arrange a box's **children**. They don't affect a `position: absolute` `::before`.
+  `%` values in `inset` already make the shape resize with the section.
+- Background image: `background-image: url('/file.jpg')` + `background-size: cover` + `background-position: center`.
+  Keep `background-color: var(--leaf-soft)` as a fallback while it loads.
+- **Content in TSX, decoration in CSS.** "If this image disappeared, would the visitor lose information?"
+  Yes → `<img alt>` in TSX (profile photo). No → CSS background (wallpaper).
+- **CSS variables set by React:** TSX writes the value, CSS reads it. Variables are inherited, so `::before` can read one set on its parent.
+  ```tsx
+  <section style={{ '--about-bg': `url(${currentBg})` } as CSSProperties}>
+  ```
+  ```css
+  .about::before { background-image: var(--about-bg); }
+  ```
+
+**React**
+- A component is a **function** that React calls to get JSX. The JSX is a **photo** of the values at that moment.
+- **React doesn't watch normal variables.** `let index` + `index = index + 1` changes the variable, but the screen
+  never updates, and each render starts again from `let index = 100`.
+- **`useState`** = a value React remembers between renders. Calling the setter → React **re-renders** (runs the function again).
+  `const [index, setIndex] = useState(0)`
+- Each render has its **own `const index`**. It never changes. The next render gets a new one (a **snapshot**).
+- **`useEffect(() => { ... return cleanup }, [])`**: runs **after** render. `[]` = only once.
+  Never start timers in the component body, because every render would start another one.
+- `setInterval` returns an id; stop it in the cleanup with `clearInterval(id)`.
+  StrictMode (dev only) mounts → unmounts → mounts again on purpose, to catch a missing cleanup.
+- **Stale closure:** the timer's function was created in render #1, so it remembers `index = 0` forever.
+- **Functional update:** `setIndex(prev => prev + 1)`. React passes the **latest** value. The name `prev` is my choice.
+  Rule: if the new value depends on the old one, use the function form.
+- Wrap an index with `%` and `.length` (never hard-code `3`): `(prev + 1) % aboutBackgrounds.length`.
+- `const` vs `let`: `const` can't be reassigned. `index = 5` is an error, so `setIndex` is the only way.
+
+**TypeScript**
+- `Object literal may only specify known properties`: `style` only accepts real CSS property names.
+  `--about-bg` is a custom one, so tell TS to trust me: `as CSSProperties` (import with `type CSSProperties` from `'react'`).
+  Use `as` rarely, because it switches off the check.
+- `npm run build` fails on type errors even if `npm run dev` works. Run it before calling something done.
+
+**Code style**
+- Variables in `camelCase` (`aboutBackgrounds`, `prev`), not `snake_case`. Plural names for arrays.
+- Data files lowercase: `about.data.ts`. Paths must match real files **exactly** (`.jpg` included).
+
+**Debugging**
+- `console.log` in the render body and in the effect/cleanup shows when React renders, mounts and unmounts.
+- Saving a file can make Vite reset state (hot reload). Test without editing files.
+
+### Mistakes I made (so I don't repeat them)
+1. Image paths without `.jpg` in the data file → silent 404, blank background.
+2. `snake_case` names and `About.data.ts` instead of `about.data.ts`.
+3. Thought `const` was why the plain variable didn't update. Really, React only re-renders on state changes.
+4. Hard-coded `% 3` instead of `.length`.
+5. The button uses `setIndex(index + 1)` with no wrap → index 3 → `url(undefined)` → background disappears.
+
+### Where I am now (unfinished)
+In `src/sections/About/`:
+- [x] Removed `.about-bg` wrapper + rule.
+- [x] `.about-card` uses `var(--white)`.
+- [x] Background image + `--leaf-soft` fallback on `.about::before`.
+- [x] Slideshow: `useState` + `useEffect` timer + CSS variable. Build passes.
+- [ ] Button: use `prev => (prev + 1) % aboutBackgrounds.length` (or remove the button).
+- [ ] Remove the temporary `<p>{index}</p>`; set the timer back to 5000–10000 ms.
+- [ ] Fix my comment: `prev` is the **latest** value, not an old snapshot.
+- [ ] Delete the empty `.about-card::before` rule.
+- [ ] `inset: 10% -10%`: check for a horizontal scrollbar at phone width; fix the outdated "80%" comment.
+- [ ] Replace the profile photo (`185.png`) with a real ≥640px image.
+- [ ] Check dark mode with the wallpaper (maybe `opacity`).
+
+### Next lesson
+- **Step 5:** smooth fade between images (`transition`, or two layers `::before` + `::after`).
+- **Step 6:** move the timer into a custom hook `useSlideshow(items, ms)` in its own file. This is the "split" I asked about.
+- Quiz to answer: after one click, what does this show? And with `prev => prev + 1` three times?
+  ```tsx
+  setIndex(index + 1); setIndex(index + 1); setIndex(index + 1)
+  ```
+- Still open: what does `.journey-item::before` draw on the page?
+- Homework (from Lesson 1) continues: box model, units, normal flow, Flexbox Froggy, Grid Garden.
